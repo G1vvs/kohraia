@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · KohraIA</title>
+<link rel="icon" href="kohra-logo.png">
+<style>
+:root { --bg: #fff6fa; --ink: #3b2335; --muted: #8a6b80; --accent: #e8679f; --accent-2: #9c7cf2; --card: #ffffffcc; --border: #f3d6e4; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1d151b; --ink: #f6e9f1; --muted: #b79bae; --card: #2a1f27cc; --border: #3d2c38; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background:
+  radial-gradient(circle at 15% 10%, #ffd6e8 0, transparent 40%), radial-gradient(circle at 85% 20%, #e3d6ff 0, transparent 40%), var(--bg); min-height: 100vh; }
+@media (prefers-color-scheme: dark) { body { background: radial-gradient(circle at 15% 10%, #4a2338 0, transparent 40%), radial-gradient(circle at 85% 20%, #2f2550 0, transparent 40%), var(--bg); } }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px; }
+header { display: flex; align-items: center; gap: 10px; }
+header img { width: 36px; height: 36px; border-radius: 10px; }
+header b { font-size: 18px; }
+header .sp { flex: 1; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; padding: 56px 0 32px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; text-align: center; padding-top: 28px; } .hero .koh { order: -1; } }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) { .btns { justify-content: center; } }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; cursor: pointer; }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: 0; box-shadow: 0 10px 30px #e8679f44; }
+.btn small { font-weight: 400; opacity: .85; }
+.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.koh { display: grid; place-items: center; }
+.koh svg { width: min(300px, 70vw); height: auto; cursor: pointer; overflow: visible; }
+.koh .koh-me { animation: breath 3.6s ease-in-out infinite; transform-origin: 60px 100px; transform-box: view-box; }
+.koh .koh-zzz text { animation: z 3s ease-in infinite; opacity: 0; transform-box: view-box; }
+.koh .koh-zzz text:nth-child(2) { animation-delay: 1s; } .koh .koh-zzz text:nth-child(3) { animation-delay: 2s; }
+.koh .koh-eyes-awake, .koh .koh-mouth-tired, .koh .koh-mouth-yawn, .koh .koh-bags, .koh .koh-drops { display: none; }
+.koh.awake .koh-eyes-sleep, .koh.awake .koh-mouth-sleep, .koh.awake .koh-zzz { display: none; }
+.koh.awake .koh-eyes-awake, .koh.awake .koh-bags, .koh.awake .koh-mouth-tired { display: inline; }
+.koh .koh-bubble { transition: opacity .35s, transform .35s; transform-origin: 60px 64px; transform-box: view-box; }
+.koh.awake .koh-bubble { opacity: 0; transform: scale(1.2); }
+.koh-caption { font-size: 13px; color: var(--muted); margin-top: 4px; text-align: center; min-height: 1.6em; }
+@keyframes breath { 50% { transform: scale(1.03, .97); } }
+@keyframes z { 0% { opacity: 0; transform: translate(0, 4px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -14px); } }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 24px 0 40px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; backdrop-filter: blur(8px); }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+h2 { font-size: 26px; margin: 40px 0 6px; }
+.all { width: 100%; border-collapse: collapse; font-size: 14px; }
+.all td { padding: 8px 6px; border-top: 1px solid var(--border); }
+.all td:last-child { text-align: right; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); }
+footer { padding: 32px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
+.sig { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 20px; opacity: .55; }
+</style>
+<style>.doc { max-width: 760px; } .doc h1 { font-size: 34px; } .doc h2 { font-size: 20px; margin: 28px 0 6px; } .doc p, .doc li { color: var(--ink); } .doc .upd { color: var(--muted); font-size: 14px; }</style>
+</head>
+<body>
+<div class="wrap doc">
+  <header><a href="./" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><img src="kohra-logo.png" alt=""><b>KohraIA</b></a><span class="sp"></span><a href="./#descargas">Descargas</a></header>
+  <h1>Política de privacidad</h1>
+  <p class="upd">Última actualización: 9 de diciembre de 2026</p>
+  <p>KohraIA es una aplicación de escritorio para Windows y Linux desarrollada por Giovanni Sanhueza ("G1vvs"). Esta política explica qué datos usa la aplicación y dónde quedan.</p>
+  <h2>Resumen</h2>
+  <ul>
+    <li>Tus chats, agentes, proyectos y ajustes se guardan <b>solo en tu computador</b>.</li>
+    <li>KohraIA no tiene servidores propios que reciban tus conversaciones ni tus archivos.</li>
+    <li>No vendemos ni compartimos tus datos, y la app no incluye publicidad ni rastreadores.</li>
+  </ul>
+  <h2>Inicio de sesión con Google o GitHub</h2>
+  <p>El inicio de sesión es opcional (la app funciona en modo local sin cuenta). Si entras con Google, KohraIA recibe solo tu <b>nombre, correo electrónico y foto de perfil</b> (permisos <code>openid</code>, <code>email</code> y <code>profile</code>) para mostrarlos en "Mi cuenta". Si entras con GitHub, la app usa tu sesión para mostrar tu perfil y, si tú lo pides, trabajar con tus repositorios (clonar, ver pull requests, hacer commits). Los tokens de sesión se guardan en el almacén seguro de tu sistema operativo (Administrador de credenciales de Windows o el llavero de Linux) y nunca se envían a terceros distintos de Google o GitHub.</p>
+  <p>El uso que KohraIA hace de la información recibida de las API de Google cumple con la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
+  <h2>Proveedores de IA</h2>
+  <p>Cuando chateas con un agente, tus mensajes (y los archivos que tú decidas incluir) se envían directamente desde tu computador al proveedor de IA que elegiste (por ejemplo Anthropic, OpenAI, Google, OpenRouter u otros), usando tu propia cuenta o clave. Ese envío se rige por la política de privacidad de cada proveedor. Si usas un modelo local con Ollama, nada sale de tu equipo. Las claves de API se guardan en el almacén seguro de tu sistema.</p>
+  <h2>Conectores (MCP)</h2>
+  <p>Los conectores que instales (por ejemplo Notion, GitHub o MongoDB) se ejecutan en tu computador y se comunican directamente con esos servicios, según tus permisos.</p>
+  <h2>Licencia Pro y actualizaciones</h2>
+  <p>Si compras el plan Pro, el pago lo procesa <a href="https://polar.sh">Polar</a>. La app envía tu clave de licencia a Polar para validarla; KohraIA no ve tus datos de pago. Para avisarte de versiones nuevas, la app consulta periódicamente GitHub, sin enviar datos personales.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes borrar todos tus datos desinstalando la aplicación (eligiendo borrar los datos) o eliminando su carpeta de datos. Puedes cerrar sesión en cualquier momento desde "Mi cuenta" y revocar el acceso desde la configuración de seguridad de tu cuenta de Google o GitHub.</p>
+  <h2>Contacto</h2>
+  <p>Si tienes preguntas sobre esta política, escribe a <a href="mailto:giovanni.sanhuez4@gmail.com">giovanni.sanhuez4@gmail.com</a>.</p>
+
+  <footer><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <span class="sig">by dev G1vvs</span></footer>
+</div>
+</body>
+</html>

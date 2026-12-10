@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KohraIA · Tus agentes de IA en un solo lugar</title>
+<meta name="description" content="KohraIA junta a tus agentes de IA (Claude, ChatGPT, Gemini, Ollama y más) y un editor de código en una sola app de escritorio para Windows y Linux.">
+<link rel="icon" href="kohra-logo.png">
+<style>
+:root { --bg: #fff6fa; --ink: #3b2335; --muted: #8a6b80; --accent: #e8679f; --accent-2: #9c7cf2; --card: #ffffffcc; --border: #f3d6e4; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1d151b; --ink: #f6e9f1; --muted: #b79bae; --card: #2a1f27cc; --border: #3d2c38; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background:
+  radial-gradient(circle at 15% 10%, #ffd6e8 0, transparent 40%), radial-gradient(circle at 85% 20%, #e3d6ff 0, transparent 40%), var(--bg); min-height: 100vh; }
+@media (prefers-color-scheme: dark) { body { background: radial-gradient(circle at 15% 10%, #4a2338 0, transparent 40%), radial-gradient(circle at 85% 20%, #2f2550 0, transparent 40%), var(--bg); } }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px; }
+header { display: flex; align-items: center; gap: 10px; }
+header img { width: 36px; height: 36px; border-radius: 10px; }
+header b { font-size: 18px; }
+header .sp { flex: 1; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; padding: 56px 0 32px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; text-align: center; padding-top: 28px; } .hero .koh { order: -1; } }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) { .btns { justify-content: center; } }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 600; cursor: pointer; }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: 0; box-shadow: 0 10px 30px #e8679f44; }
+.btn small { font-weight: 400; opacity: .85; }
+.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.koh { display: grid; place-items: center; }
+.koh svg { width: min(300px, 70vw); height: auto; cursor: pointer; overflow: visible; }
+.koh .koh-me { animation: breath 3.6s ease-in-out infinite; transform-origin: 60px 100px; transform-box: view-box; }
+.koh .koh-zzz text { animation: z 3s ease-in infinite; opacity: 0; transform-box: view-box; }
+.koh .koh-zzz text:nth-child(2) { animation-delay: 1s; } .koh .koh-zzz text:nth-child(3) { animation-delay: 2s; }
+.koh .koh-eyes-awake, .koh .koh-mouth-tired, .koh .koh-mouth-yawn, .koh .koh-bags, .koh .koh-drops { display: none; }
+.koh.awake .koh-eyes-sleep, .koh.awake .koh-mouth-sleep, .koh.awake .koh-zzz { display: none; }
+.koh.awake .koh-eyes-awake, .koh.awake .koh-bags, .koh.awake .koh-mouth-tired { display: inline; }
+.koh .koh-bubble { transition: opacity .35s, transform .35s; transform-origin: 60px 64px; transform-box: view-box; }
+.koh.awake .koh-bubble { opacity: 0; transform: scale(1.2); }
+.koh-caption { font-size: 13px; color: var(--muted); margin-top: 4px; text-align: center; min-height: 1.6em; }
+@keyframes breath { 50% { transform: scale(1.03, .97); } }
+@keyframes z { 0% { opacity: 0; transform: translate(0, 4px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -14px); } }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 24px 0 40px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; backdrop-filter: blur(8px); }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+h2 { font-size: 26px; margin: 40px 0 6px; }
+.all { width: 100%; border-collapse: collapse; font-size: 14px; }
+.all td { padding: 8px 6px; border-top: 1px solid var(--border); }
+.all td:last-child { text-align: right; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); }
+footer { padding: 32px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
+.sig { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 20px; opacity: .55; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="kohra-logo.png" alt=""><b>KohraIA</b><span class="sp"></span><a href="#descargas">Descargas</a></header>
+
+  <section class="hero">
+    <div>
+      <h1>Tus agentes de IA, <span>en un solo lugar</span></h1>
+      <p class="lead">Claude, ChatGPT, Gemini, Ollama y más trabajando juntos en tu proyecto, con un editor de código al lado. Sin saltar de app en app.</p>
+      <div class="btns" id="mainBtns"><a class="btn primary" id="mainBtn" href="#descargas">Descargar</a><a class="btn" href="#descargas">Otras versiones</a></div>
+      <div class="meta" id="meta">Buscando la última versión…</div>
+    </div>
+    <div class="koh" id="koh" title="Tócala"><svg viewBox="0 0 120 120" class="koh-svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="kohBub" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fbe3ff" stop-opacity=".12"/><stop offset=".85" stop-color="#c8b4ff" stop-opacity=".22"/><stop offset="1" stop-color="#9fd8ff" stop-opacity=".45"/></radialGradient>
+      <linearGradient id="kohBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e8"/><stop offset="1" stop-color="#ffb3d1"/></linearGradient>
+      <linearGradient id="kohCap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7a6ff"/><stop offset="1" stop-color="#9c7cf2"/></linearGradient>
+    </defs>
+    <g class="koh-shadow"><ellipse cx="60" cy="110" rx="26" ry="4" fill="#000" opacity=".12"/></g>
+    <g class="koh-me">
+      <g class="koh-body">
+        <g fill="#f08cba"><circle cx="38" cy="72" r="19.2"/><circle cx="58" cy="60" r="25.2"/><circle cx="80" cy="70" r="20.2"/><circle cx="60" cy="80" r="21.2"/><circle cx="46" cy="82" r="16.2"/><circle cx="74" cy="83" r="16.2"/></g>
+        <g fill="url(#kohBody)"><circle cx="38" cy="72" r="17"/><circle cx="58" cy="60" r="23"/><circle cx="80" cy="70" r="18"/><circle cx="60" cy="80" r="19"/><circle cx="46" cy="82" r="14"/><circle cx="74" cy="83" r="14"/></g>
+        <ellipse cx="48" cy="56" rx="9" ry="5" fill="#fff" opacity=".45"/>
+      </g>
+      <g class="koh-cheeks" fill="#ff7fae" opacity=".45"><ellipse cx="41" cy="80" rx="5" ry="3"/><ellipse cx="79" cy="80" rx="5" ry="3"/></g>
+      <g class="koh-bags" fill="none" stroke="#9a6cc4" stroke-linecap="round"><path d="M44.5 77.5q5.5 3.6 11 0" stroke-width="2.2" opacity=".55"/><path d="M64.5 77.5q5.5 3.6 11 0" stroke-width="2.2" opacity=".55"/><path d="M46 80.5q4 2 8 0" stroke-width="1.4" opacity=".3"/><path d="M66 80.5q4 2 8 0" stroke-width="1.4" opacity=".3"/></g>
+      <g class="koh-eyes-sleep" fill="none" stroke="#5a3550" stroke-width="2.4" stroke-linecap="round"><path d="M45 72q5 4 10 0"/><path d="M65 72q5 4 10 0"/></g>
+      <g class="koh-eyes-awake">
+        <g class="koh-eye"><circle cx="50" cy="72" r="4.6" fill="#fff"/><circle cx="50.6" cy="73" r="3" fill="#3b2335"/><circle cx="51.6" cy="72" r=".9" fill="#fff"/><path class="koh-lid" d="M44.6 72.4a5.4 5.4 0 0 1 10.8 0z" fill="#ffc6de"/><path d="M44.4 72.4h11.2" stroke="#5a3550" stroke-width="2" stroke-linecap="round"/></g>
+        <g class="koh-eye"><circle cx="70" cy="72" r="4.6" fill="#fff"/><circle cx="70.6" cy="73" r="3" fill="#3b2335"/><circle cx="71.6" cy="72" r=".9" fill="#fff"/><path class="koh-lid" d="M64.6 72.4a5.4 5.4 0 0 1 10.8 0z" fill="#ffc6de"/><path d="M64.4 72.4h11.2" stroke="#5a3550" stroke-width="2" stroke-linecap="round"/></g>
+      </g>
+      <g class="koh-mouth-sleep"><ellipse cx="60" cy="84" rx="2.2" ry="1.8" fill="#8a3c62"/></g>
+      <g class="koh-mouth-tired"><path d="M55 85q2.5-2 5 0t5 0" fill="none" stroke="#8a3c62" stroke-width="2" stroke-linecap="round"/></g>
+      <g class="koh-mouth-yawn"><ellipse cx="60" cy="86" rx="4.2" ry="5.2" fill="#8a3c62"/><ellipse cx="60" cy="88.6" rx="2.6" ry="1.8" fill="#ff8fb5"/></g>
+      <g class="koh-cap">
+        <path d="M36 50C38 30 58 18 78 21c10 1.5 18 9 20 22-6-7-13-8-18-3-12-5-29-3-44 10z" fill="url(#kohCap)"/>
+        <path d="M52 30c3 3 4 8 3 13M67 24c3 4 4 9 3 15M83 25c3 3 5 7 5 12" fill="none" stroke="#fff" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>
+        <path d="M33 52C48 40 68 36 82 40" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/>
+        <circle class="koh-pom" cx="98" cy="45" r="6" fill="#fff"/>
+      </g>
+      <g class="koh-zzz" fill="#9c7cf2" font-family="system-ui, sans-serif" font-weight="800"><text x="88" y="62" font-size="11">z</text><text x="96" y="52" font-size="9">z</text><text x="102" y="43" font-size="7">z</text></g>
+    </g>
+    <g class="koh-bubble"><circle cx="60" cy="64" r="53" fill="url(#kohBub)" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/><path d="M27 42a38 38 0 0 1 22-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="25" cy="52" r="2.2" fill="#fff" opacity=".7"/></g>
+    <g class="koh-drops" fill="#e6d8ff"><circle cx="113" cy="64" r="2.6" style="--dx:16.0px;--dy:0.0px"/><circle cx="102.87790070187222" cy="95.15261837150108" r="2.6" style="--dx:12.9px;--dy:9.4px"/><circle cx="76.37790070187222" cy="114.40599536364314" r="2.6" style="--dx:4.9px;--dy:15.2px"/><circle cx="43.62209929812779" cy="114.40599536364314" r="2.6" style="--dx:-4.9px;--dy:15.2px"/><circle cx="17.122099298127793" cy="95.15261837150108" r="2.6" style="--dx:-12.9px;--dy:9.4px"/><circle cx="7" cy="64" r="2.6" style="--dx:-16.0px;--dy:0.0px"/><circle cx="17.122099298127786" cy="32.84738162849893" r="2.6" style="--dx:-12.9px;--dy:-9.4px"/><circle cx="43.62209929812778" cy="13.594004636356864" r="2.6" style="--dx:-4.9px;--dy:-15.2px"/><circle cx="76.3779007018722" cy="13.594004636356857" r="2.6" style="--dx:4.9px;--dy:-15.2px"/><circle cx="102.8779007018722" cy="32.84738162849891" r="2.6" style="--dx:12.9px;--dy:-9.4px"/></g>
+  </svg><div class="koh-caption" id="kohTxt">Kohrita está durmiendo. Tócala.</div></div>
+  </section>
+
+  <div class="grid">
+    <div class="card"><h3>Varios agentes a la vez</h3><p>Crea agentes con distintas IAs y ponlos a trabajar lado a lado en el mismo proyecto, con chat dividido.</p></div>
+    <div class="card"><h3>Usa tus suscripciones</h3><p>Conecta Claude, ChatGPT o Gemini con tu propia cuenta, o cualquier API compatible. También IAs locales con Ollama.</p></div>
+    <div class="card"><h3>Editor de código</h3><p>Pestañas, terminal, Git, depuración, vista previa y autocompletado con IA. Ctrl+I para editar con IA.</p></div>
+    <div class="card"><h3>Tú decides qué puede hacer</h3><p>Los agentes piden permiso antes de escribir o ejecutar, y puedes revisar y revertir sus cambios por bloques.</p></div>
+  </div>
+
+  <h2 id="descargas">Descargas</h2>
+  <p class="note" id="relInfo"></p>
+  <table class="all" id="assets"><tr><td>Cargando…</td><td></td></tr></table>
+  <p class="note">En Windows, si aparece “Windows protegió tu PC”, elige <b>Más información → Ejecutar de todas formas</b> (la app aún no está firmada). En Linux, el <code>.AppImage</code> funciona en casi cualquier distribución: dale permiso de ejecución y ábrelo.</p>
+
+  <footer>Hecho con cariño en Chile · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <span class="sig">by dev G1vvs</span></footer>
+</div>
+<script>
+// El repositorio se deduce de la dirección de GitHub Pages (usuario.github.io/repo). Si usas otro dominio, escríbelo aquí:
+const REPO_OVERRIDE = '';
+function repo() {
+  if (REPO_OVERRIDE) return REPO_OVERRIDE;
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const part = location.pathname.split('/').filter(Boolean)[0];
+  return m ? `${m[1]}/${part || m[1] + '.github.io'}` : '';
+}
+const os = (() => { const u = navigator.userAgent; return /Windows/i.test(u) ? 'windows' : /Linux|X11/i.test(u) && !/Android/i.test(u) ? 'linux' : /Mac/i.test(u) ? 'mac' : 'other'; })();
+const kind = (n) => /setup\.exe$/i.test(n) ? ['windows', 'Windows (instalador)', 1]
+  : /\.msi$/i.test(n) ? ['windows', 'Windows (MSI, para empresas)', 2]
+  : /\.AppImage$/i.test(n) ? ['linux', 'Linux (AppImage, cualquier distribución)', 1]
+  : /\.deb$/i.test(n) ? ['linux', 'Linux (Debian / Ubuntu)', 2]
+  : /\.rpm$/i.test(n) ? ['linux', 'Linux (Fedora / openSUSE)', 3]
+  : null;
+const mb = (b) => (b / 1048576).toFixed(0) + ' MB';
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+(async () => {
+  const r = repo(), meta = document.getElementById('meta'), table = document.getElementById('assets');
+  if (!r) { meta.textContent = 'Abre esta página desde GitHub Pages para ver las descargas.'; table.innerHTML = '<tr><td>Sin datos</td><td></td></tr>'; return; }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${r}/releases/latest`);
+    if (!res.ok) throw new Error(res.status === 404 ? 'Todavía no hay versiones publicadas.' : 'GitHub respondió ' + res.status);
+    const rel = await res.json();
+    const list = rel.assets.map(a => ({ a, k: kind(a.name) })).filter(x => x.k).sort((x, y) => ((x.k[0] === os ? 0 : 1) - (y.k[0] === os ? 0 : 1)) || x.k[0].localeCompare(y.k[0]) || x.k[2] - y.k[2]);
+    table.innerHTML = list.map(({ a, k }) => `<tr><td><a href="${esc(a.browser_download_url)}">${esc(k[1])}</a> <span class="note">${esc(a.name)}</span></td><td>${mb(a.size)}</td></tr>`).join('') || '<tr><td>Esta versión no tiene instaladores.</td><td></td></tr>';
+    const date = new Date(rel.published_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('relInfo').innerHTML = `Versión <b>${esc(rel.tag_name)}</b> · ${date} · <a href="${esc(rel.html_url)}">notas de la versión</a>`;
+    const best = list.find(x => x.k[0] === os && x.k[2] === 1);
+    const btn = document.getElementById('mainBtn');
+    if (best) { btn.href = best.a.browser_download_url; btn.innerHTML = `Descargar para ${os === 'windows' ? 'Windows' : 'Linux'} <small>${esc(rel.tag_name)}</small>`; }
+    else { btn.textContent = os === 'mac' ? 'Por ahora solo Windows y Linux' : 'Ver descargas'; }
+    meta.textContent = os === 'mac' ? 'La versión para Mac todavía no está disponible.' : 'Gratis. También hay plan Pro para más agentes.';
+  } catch (e) { meta.textContent = e.message; table.innerHTML = `<tr><td>${esc(e.message)}</td><td></td></tr>`; }
+})();
+// Kohrita: tócala y despierta… cansada.
+const frases = ['Mmm… ¿ya es de día?', 'Cinco minutitos más…', '¿Vas a descargar KohraIA? Te espero adentro.', 'Estaba soñando con un código sin errores.'];
+document.getElementById('koh').addEventListener('click', () => {
+  const k = document.getElementById('koh'), cap = document.getElementById("kohTxt");
+  if (k.classList.toggle('awake')) cap.textContent = frases[Math.floor(Math.random() * frases.length)];
+  else cap.textContent = 'Zzz…';
+});
+</script>
+</body>
+</html>
