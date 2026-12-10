@@ -137,6 +137,18 @@ h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 56px 0 8px; letter-spacing: -.
 @keyframes sk { to { background-position: -200% 0; } }
 .note { font-size: 13px; color: var(--muted); }
 
+/* Precios */
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 860px) { .prices { grid-template-columns: 1fr; } }
+.price-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(10px); transition: transform .3s cubic-bezier(.3,1.4,.5,1), box-shadow .3s, border-color .3s; }
+.price-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px var(--glow); border-color: #e8679f88; }
+.price-card.best { border: 1px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(135deg, var(--accent), var(--accent-2), #6fb7ff) border-box; }
+.price-card .tag { position: absolute; top: -12px; right: 18px; font-size: 12px; font-weight: 700; color: #fff; padding: 4px 10px; border-radius: 99px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 6px 16px var(--glow); }
+.price-card h3 { margin: 0; font-size: 18px; }
+.price-card .amount { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+.price-card .amount small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.price-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; flex: 1; }
+.price-card .btn { justify-content: center; }
 .cta { margin: 64px 0 10px; text-align: center; padding: 44px 20px; border-radius: 26px; background: var(--card); border: 1px solid var(--border); position: relative; overflow: hidden; }
 .cta h2 { margin-top: 0; }
 .cta .btns { justify-content: center; }
@@ -157,7 +169,7 @@ footer { padding: 36px 0 44px; text-align: center; color: var(--muted); font-siz
 <div class="blobs"><i></i><i></i><i></i></div>
 <div class="wrap">
   <header><img src="kohra-logo.png" alt=""><b>KohraIA</b><span class="sp"></span>
-    <nav><a class="hide-s" href="#demo">Demo</a><a class="hide-s" href="#funciones">Funciones</a><a href="#descargas">Descargas</a></nav></header>
+    <nav><a class="hide-s" href="#demo">Demo</a><a class="hide-s" href="#funciones">Funciones</a><a class="hide-s" href="#precios">Precios</a><a href="#descargas">Descargas</a></nav></header>
 
   <section class="hero">
     <div>
@@ -236,6 +248,24 @@ footer { padding: 36px 0 44px; text-align: center; color: var(--muted); font-siz
     </div>
   </section>
 
+  <section id="precios">
+    <h2 class="rv">Precios</h2>
+    <p class="sub rv">Empieza gratis. Si te queda corto, pásate a Pro cuando quieras.</p>
+    <div class="prices">
+      <div class="price-card rv"><h3>Gratis</h3><div class="amount">US$0</div>
+        <ul><li>Hasta 3 IAs conectadas</li><li>2 agentes por IA</li><li>Editor, voz, pull requests y tareas programadas</li></ul>
+        <a class="btn" href="#descargas">Descargar</a></div>
+      <div class="price-card rv" style="--d:.08s"><h3>Pro mensual</h3><div class="amount">US$5,99 <small>/ mes</small></div>
+        <ul><li>Todas las IAs que quieras</li><li>Agentes ilimitados</li><li>Cancela cuando quieras</li></ul>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_ggGkfWs8VXeoulWwAxC63rDPNWyetjDfC3vi828f0PG" target="_blank" rel="noopener">Suscribirme</a></div>
+      <div class="price-card best rv" style="--d:.16s"><span class="tag">Mejor opción</span><h3>Pro de por vida</h3><div class="amount">US$10,99 <small>pago único</small></div>
+        <ul><li>Todo lo de Pro, para siempre</li><li>Incluye todas las actualizaciones</li><li>Hasta 3 equipos</li></ul>
+        <a class="btn primary" href="https://buy.polar.sh/polar_cl_owbp43m9vtzPZbjCQ6KKkKU3GFKixW9rf6ahQ1nsaSN" target="_blank" rel="noopener">Comprar</a></div>
+    </div>
+    <p class="rv" style="margin:18px 0 0;text-align:center">🎁 ¿Quieres probar Pro primero? Usa el código <b>KOHRITA</b> en KohraIA (Ajustes → Plan y licencia) y tienes <b>7 días gratis</b>, sin tarjeta.</p>
+    <p class="note rv" style="margin-top:14px">El pago lo procesa Polar. Recibes tu clave de licencia por correo: pégala en KohraIA, en Ajustes → Plan y licencia. Reembolso dentro de 4 días (ver <a href="terminos.html">Términos</a>).</p>
+  </section>
+
   <section id="descargas">
     <h2 class="rv">Descargas</h2>
     <p class="sub rv" id="relInfo">Buscando la última versión…</p>
@@ -294,7 +324,7 @@ if (osName) document.getElementById('mainIc').innerHTML = ICON[os];
       for (const id of ['mainBtn', 'ctaBtn']) document.getElementById(id).href = best.a.browser_download_url;
       document.getElementById('mainTxt').innerHTML = `Descargar para ${osName} <small>${esc(rel.tag_name)}</small>`;
     } else if (os === 'mac') document.getElementById('mainTxt').textContent = 'Por ahora solo Windows y Linux';
-    meta.textContent = os === 'mac' ? 'La versión para Mac todavía no está disponible.' : 'Gratis. También habrá plan Pro para más agentes.';
+    meta.textContent = os === 'mac' ? 'La versión para Mac todavía no está disponible.' : 'Gratis. Pro desde US$5,99 al mes.';
   } catch (e) { fail(e.message); }
 })();
 
