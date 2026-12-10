@@ -137,6 +137,23 @@ h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 56px 0 8px; letter-spacing: -.
 @keyframes sk { to { background-position: -200% 0; } }
 .note { font-size: 13px; color: var(--muted); }
 
+/* Código escondido */
+.hint { position: fixed; right: 18px; bottom: 18px; z-index: 40; max-width: 320px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px); box-shadow: 0 16px 40px #0004; font-size: 14px; transform: translateY(140%); opacity: 0; transition: transform .5s cubic-bezier(.3,1.4,.5,1), opacity .4s; }
+.hint.on { transform: none; opacity: 1; }
+.hint b { display: block; }
+.hint .x { margin-left: auto; background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; }
+.prize { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #160f14cc; backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; padding: 20px; }
+.prize.on { opacity: 1; pointer-events: auto; }
+.prize-box { position: relative; max-width: 420px; text-align: center; padding: 28px 26px 24px; border-radius: 24px; background: var(--bg); border: 1px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(135deg, var(--accent), var(--accent-2), #6fb7ff) border-box; box-shadow: 0 30px 80px #0007; transform: scale(.9); transition: transform .4s cubic-bezier(.3,1.5,.5,1); }
+.prize.on .prize-box { transform: none; }
+.prize-box h3 { margin: 6px 0 6px; font-size: 22px; }
+.prize-code { display: inline-flex; align-items: center; gap: 10px; margin: 14px 0; padding: 10px 16px; border-radius: 14px; border: 2px dashed var(--accent); font: 800 24px/1 ui-monospace, monospace; letter-spacing: .08em; cursor: pointer; }
+.prize-code small { font: 600 12px system-ui; color: var(--muted); letter-spacing: 0; }
+.prize .btns { justify-content: center; }
+.confetti { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; z-index: 70; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+.price-card .amount s { color: var(--muted); font-size: 20px; font-weight: 600; margin-right: 6px; }
+
 /* Precios */
 .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 @media (max-width: 860px) { .prices { grid-template-columns: 1fr; } }
@@ -258,9 +275,9 @@ footer { padding: 36px 0 44px; text-align: center; color: var(--muted); font-siz
       <div class="price-card rv" style="--d:.08s"><h3>Pro mensual</h3><div class="amount">US$5,99 <small>/ mes</small></div>
         <ul><li>Todas las IAs que quieras</li><li>Agentes ilimitados</li><li>Cancela cuando quieras</li></ul>
         <a class="btn" href="https://buy.polar.sh/polar_cl_ggGkfWs8VXeoulWwAxC63rDPNWyetjDfC3vi828f0PG" target="_blank" rel="noopener">Suscribirme</a></div>
-      <div class="price-card best rv" style="--d:.16s"><span class="tag">Mejor opción</span><h3>Pro de por vida</h3><div class="amount">US$10,99 <small>pago único</small></div>
+      <div class="price-card best rv" style="--d:.16s" id="lifeCard"><span class="tag">Mejor opción</span><h3>Pro de por vida</h3><div class="amount" id="lifeAmount">US$25 <small>pago único</small></div>
         <ul><li>Todo lo de Pro, para siempre</li><li>Incluye todas las actualizaciones</li><li>Hasta 3 equipos</li></ul>
-        <a class="btn primary" href="https://buy.polar.sh/polar_cl_owbp43m9vtzPZbjCQ6KKkKU3GFKixW9rf6ahQ1nsaSN" target="_blank" rel="noopener">Comprar</a></div>
+        <a class="btn primary" id="lifeBuy" href="https://buy.polar.sh/polar_cl_owbp43m9vtzPZbjCQ6KKkKU3GFKixW9rf6ahQ1nsaSN" target="_blank" rel="noopener">Comprar</a></div>
     </div>
     <p class="rv" style="margin:18px 0 0;text-align:center">🎁 ¿Quieres probar Pro primero? Usa el código <b>KOHRITA</b> en KohraIA (Ajustes → Plan y licencia) y tienes <b>7 días gratis</b>, sin tarjeta.</p>
     <p class="note rv" style="margin-top:14px">El pago lo procesa Polar. Recibes tu clave de licencia por correo: pégala en KohraIA, en Ajustes → Plan y licencia. Reembolso dentro de 4 días (ver <a href="terminos.html">Términos</a>).</p>
@@ -282,6 +299,15 @@ footer { padding: 36px 0 44px; text-align: center; color: var(--muted); font-siz
   <footer>Hecho con cariño en Chile · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <span class="sig">by dev G1vvs</span></footer>
 </div>
 <div class="lightbox" id="lb"><img alt=""></div>
+<div class="hint" id="hint" role="status"><span style="font-size:22px">👀</span><div><b>Psst… hay un código de descuento escondido en esta página.</b><span class="note">Una pista: alguien está durmiendo en una burbuja.</span></div><button class="x" id="hintX" aria-label="Cerrar">×</button></div>
+<div class="prize" id="prize"><div class="prize-box">
+  <div style="font-size:42px">🎉</div>
+  <h3>¡Reventaste la burbuja!</h3>
+  <p class="note" style="font-size:15px;margin:0">Kohrita te regala un código para el <b>Pro de por vida</b>:</p>
+  <div class="prize-code" id="prizeCode" title="Copiar">BURBUJA <small id="copyTxt">copiar</small></div>
+  <p style="margin:0 0 16px">Con él pagas <b>US$10,99</b> en vez de US$25.</p>
+  <div class="btns"><a class="btn primary" id="prizeBuy" target="_blank" rel="noopener">Usar el código</a><button class="btn" id="prizeClose">Después</button></div>
+</div></div>
 <script>
 const REPO_OVERRIDE = '';
 function repo() {
@@ -339,12 +365,51 @@ document.querySelectorAll('.shots img').forEach(i => i.parentElement.addEventLis
 lb.addEventListener('click', () => lb.classList.remove('on'));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('on'); });
 
-// Kohrita: tócala y despierta… cansada.
+// Código escondido: se revela al reventar la burbuja de Kohrita.
+const CODE = 'BURBUJA';
+const LIFE_URL = 'https://buy.polar.sh/polar_cl_owbp43m9vtzPZbjCQ6KKkKU3GFKixW9rf6ahQ1nsaSN';
+const codeUrl = LIFE_URL + '?discount_code=' + CODE;
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const hint = document.getElementById('hint'), prize = document.getElementById('prize');
+function unlockPrice() {
+  document.getElementById('lifeAmount').innerHTML = '<s>US$25</s>US$10,99 <small>con tu código</small>';
+  const b = document.getElementById('lifeBuy'); b.href = codeUrl; b.textContent = 'Comprar con ' + CODE;
+}
+if (store.get('kohCode')) unlockPrice();
+else setTimeout(() => { if (!store.get('kohCode') && !store.get('hintOff')) hint.classList.add('on'); }, 6000);
+document.getElementById('hintX').onclick = () => { hint.classList.remove('on'); store.set('hintOff', '1'); };
+hint.onclick = (e) => { if (e.target.id !== 'hintX') document.getElementById('koh').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+function confetti() {
+  const colors = ['#e8679f', '#9c7cf2', '#6fb7ff', '#ffd166', '#3ccf8e'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('i'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; c.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+  }
+}
+function showPrize() {
+  hint.classList.remove('on'); store.set('kohCode', '1'); unlockPrice();
+  document.getElementById('prizeBuy').href = codeUrl;
+  prize.classList.add('on');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) confetti();
+}
+document.getElementById('prizeClose').onclick = () => prize.classList.remove('on');
+prize.onclick = (e) => { if (e.target === prize) prize.classList.remove('on'); };
+document.getElementById('prizeCode').onclick = async () => {
+  try { await navigator.clipboard.writeText(CODE); document.getElementById('copyTxt').textContent = '¡copiado!'; } catch {}
+};
+
+// Kohrita: tócala y despierta… cansada (y revienta la burbuja).
 const frases = ['Mmm… ¿ya es de día?', 'Cinco minutitos más…', '¿Vas a descargar KohraIA? Te espero adentro.', 'Estaba soñando con un código sin errores.'];
+let prizeShown = false;
 document.getElementById('koh').addEventListener('click', () => {
   const k = document.getElementById('koh'), cap = document.getElementById('kohTxt');
-  if (k.classList.toggle('awake')) { cap.textContent = frases[Math.floor(Math.random() * frases.length)]; k.classList.remove('pop'); void k.offsetWidth; k.classList.add('pop'); }
-  else cap.textContent = 'Zzz…';
+  if (k.classList.toggle('awake')) {
+    cap.textContent = prizeShown ? frases[Math.floor(Math.random() * frases.length)] : '¡Ay! Me reventaste la burbuja… toma, un regalo.';
+    k.classList.remove('pop'); void k.offsetWidth; k.classList.add('pop');
+    if (!prizeShown) { prizeShown = true; setTimeout(showPrize, 650); }
+  } else cap.textContent = 'Zzz…';
   cap.classList.remove('bump'); void cap.offsetWidth; cap.classList.add('bump');
 });
 </script>
