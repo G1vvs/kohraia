@@ -43,6 +43,24 @@ KohraIA nace de las ganas de tener a todos los agentes de IA trabajando en un mi
 | <img src="img/schedules.jpg" alt="Programadas"> | <img src="img/kohrita.jpg" alt="Kohrita"> |
 | **Tareas programadas** | **Kohrita, la asistente** |
 
+## Cómo está construido
+
+El código de KohraIA no es público porque es un producto que vendo, pero sí puedo contar cómo está hecho y qué decisiones tomé.
+
+**Stack:** Rust (Tauri 2) para el núcleo de la app y JavaScript sin frameworks para la interfaz, con Monaco como editor y xterm.js para la terminal. Son unas 10.000 líneas de Rust y 10.000 de JavaScript. Los instaladores para Windows y Linux se compilan y publican con GitHub Actions.
+
+**Algunos problemas que tuve que resolver:**
+
+- **Una sola conversación para IAs que hablan distinto.** Cada proveedor tiene su formato para mensajes, herramientas, imágenes y respuestas en streaming. La app guarda la conversación en un formato propio y la traduce al de cada API. Con las suscripciones lee la salida en JSON de cada CLI y, para Gemini, usa ACP (Agent Client Protocol), que es la vía que Google documenta para otras apps.
+- **Que el agente pida permiso antes de tocar tu PC.** Las CLI tienen sus propios permisos, así que KohraIA levanta un pequeño servidor MCP local, protegido con un token, que hace de intermediario: cuando el agente quiere escribir o ejecutar algo, la app te pregunta. La misma pregunta puede llegar al celular con botones de Permitir o Rechazar.
+- **Revisar por bloques lo que cambió un agente.** Antes de que el agente modifique un archivo, la app guarda una copia. Al terminar compara las dos versiones y separa los cambios en bloques que puedes aceptar o revertir uno por uno.
+- **Memoria separada por proyecto.** Un mismo agente puede estar en varios proyectos con un chat distinto en cada uno, sin que se mezcle la información. Hubo que migrar los datos de las versiones anteriores sin perder chats.
+- **Sincronizar sin un servidor propio.** Agentes, proyectos y chats viajan entre tus equipos por un repositorio privado de tu GitHub. Las claves y tokens nunca se sincronizan: se guardan en el llavero del sistema operativo.
+- **Voz sin pagar.** La transcripción puede correr en tu equipo con Whisper (whisper.cpp), compilado con optimizaciones de CPU; si tienes una API key, usa la de OpenAI, Groq o Gemini.
+- **Documentos para cualquier IA.** De Word, Excel y PowerPoint (que por dentro son XML) y de los PDF se saca el texto, así se le pueden pasar incluso a las IAs que no aceptan archivos.
+- **Cobros y licencias sin backend.** Las compras y las licencias las maneja Polar; la app valida la clave directamente.
+- **Actualizaciones seguras.** Cada versión se compila en GitHub Actions para Windows y Linux, se firma, y la app solo instala actualizaciones con esa firma.
+
 ## Descarga
 
 | Sistema | Archivo |
